@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kinga Pawłowska — Kandydatka na Przewodniczącą</title>
+  <style>
+    :root{
+      --bg:#f6b6c3;
+      --accent:#e84f5b;
+      --text:#2b2b2b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Segoe UI",Roboto,Arial,sans-serif;
+      background: linear-gradient(180deg,var(--bg) 0%, #f3d0d8 100%);
+      color:var(--text);
+    }
+    header{
+      text-align:center;
+      padding:48px 20px 28px;
+      background: var(--accent);
+      color:white;
+    }
+    header h1{margin:0;font-size:42px}
+    header p{margin:8px 0 0;font-weight:600}
+    .container{
+      max-width:1100px;margin:24px auto;padding:20px;
+      display:grid;grid-template-columns:320px 1fr;gap:28px;
+    }
+    .photo{width:320px;height:320px;border-radius:50%;overflow:hidden;
+      border:16px solid var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.12);}
+    .photo img{width:100%;height:100%;object-fit:cover;}
+    .card{background:#fff9;backdrop-filter:blur(6px);padding:24px;border-radius:14px;
+      box-shadow:0 8px 24px rgba(0,0,0,.08);}
+    h2,h3{color:var(--accent);margin:12px 0 8px}
+    p{line-height:1.5}
+    ul{list-style:none;padding:0}
+    ul li{margin:10px 0;padding-left:26px;position:relative}
+    ul li::before{content:"•";position:absolute;left:0;color:var(--accent);font-size:20px}
+    .cta{
+      display:inline-block;margin-top:16px;text-decoration:none;background:var(--accent);
+      color:white;padding:12px 20px;border-radius:999px;font-weight:700;
+      box-shadow:0 6px 18px rgba(232,79,91,.24);
+    }
+    /* audio sekcja */
+    .support{margin-top:28px;text-align:center}
+    .support h3{margin-bottom:14px}
+    .play-btn{
+      width:90px;height:90px;border-radius:50%;
+      background:var(--accent);border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      margin:auto;box-shadow:0 8px 18px rgba(232,79,91,.4);
+    }
+    .play-btn:focus{outline:none}
+    .play-btn svg{fill:white;width:40px;height:40px;pointer-events:none}
+    audio{display:none}
+    footer{
+      text-align:center;padding:20px;margin-top:36px;
+      background: var(--accent);color:white;
+    }
+    @media(max-width:880px){.container{grid-template-columns:1fr}.photo{margin:auto;width:240px;height:240px;border-width:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Głosuj na Kingę Pawłowską!</h1>
+    <p>Kandydatka na przewodniczącą Samorządu Uczniowskiego</p>
+  </header>
+
+  <main class="container">
+    <div class="photo">
+      <img src="kinga.jpg" alt="Kinga Pawłowska">
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Kilka słów o mnie</h2>
+        <p>
+          Jestem osobą otwartą i kontaktową, dlatego chętnie przyjmuję propozycje od uczniów i staram się je realizować.
+          Aktywnie uczestniczę w życiu szkoły, m.in. poprzez organizację różnorodnych wydarzeń, które integrują społeczność i wnoszą coś wartościowego do codziennego funkcjonowania szkoły.
+        </p>
+
+        <h3>Moje postulaty</h3>
+        <ul>
+          <li>Zorganizowanie połowinek dla tegorocznych 3 klas</li>
+          <li>Papier w toaletach szkolnych</li>
+          <li>Zamki w szkolnych toaletach</li>
+          <li>Poduszki na oparciach ławek w holu dla większej wygody</li>
+          <li>Bożonarodzeniowy jarmark szkolny</li>
+          <li>Szkolne wycieczki</li>
+        </ul>
+
+        <p class="small-note">
+          Chcesz o czymś porozmawiać lub masz pomysł? Odezwij się do mnie — chętnie posłucham!
+        </p>
+
+        <a class="cta" href="https://www.instagram.com/_k1niaa_/" target="_blank">
+          ✨ Napisz na Instagramie
+        </a>
+
+        <div class="support">
+          <h3>Oni mnie już wspierają, teraz czas na ciebie!</h3>
+          <button class="play-btn" onclick="toggleAudio()">
+            <svg viewBox="0 0 24 24" id="play-icon">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <audio id="audio">
+            <source src="wsparcie.mp4" type="audio/mpeg">
+            Twoja przeglądarka nie obsługuje audio.
+          </audio>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Twój głos ma znaczenie — Głosuj na Kingę Pawłowską! 💚</strong>
+  </footer>
+
+  <script>
+    let playing=false;
+    function toggleAudio(){
+      const audio=document.getElementById('audio');
+      const icon=document.getElementById('play-icon');
+      if(!playing){
+        audio.play();
+        icon.innerHTML='<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; // pause icon
+        playing=true;
+      }else{
+        audio.pause();
+        icon.innerHTML='<path d="M8 5v14l11-7z"/>'; // play icon
+        playing=false;
+      }
+    }
+  </script>
+</body>
+</html>
